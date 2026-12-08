@@ -26,6 +26,13 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Self-verify: read the file back and confirm it holds exactly the
+    # intended line, with no trailing newline added by the write.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        print("error: entry.txt does not match the intended line", file=sys.stderr)
+        return 1
     return 0
 
 
